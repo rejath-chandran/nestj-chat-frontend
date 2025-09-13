@@ -1,6 +1,6 @@
 (() => {
   // ✅ initialize socket.io client
-  const socket = io("http://localhost:3000");
+  const socket = io("https://nestj-chat-backend.onrender.com");
 
   // ✅ get DOM elements
   const messagesEl = document.getElementById("messages");
@@ -28,7 +28,7 @@
   }
 
   // fetch history
-  fetch("http://localhost:3000/chat/history?limit=200")
+  fetch("https://nestj-chat-backend.onrender.com/chat/history?limit=200")
     .then((r) => r.json())
     .then((data) => {
       (data || []).forEach(addMessage);
